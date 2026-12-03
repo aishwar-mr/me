@@ -90,7 +90,7 @@ export function FormulaField() {
         cells = dealGrid(cols, rows);
         active.clear();
       }
-      draw(performance.now());
+      wake(); // calling draw() here would start a second loop
     };
 
     const pointer = { x: 0, y: 0 };
@@ -229,7 +229,7 @@ export function FormulaField() {
       if (e.pointerType === "touch") return;
       pointer.x = e.clientX;
       pointer.y = e.clientY;
-      if (!inside) inside = true;
+      inside = !e.target.closest("a, button, article"); // never cover what can be clicked
       wake();
     };
     const onLeave = () => {
